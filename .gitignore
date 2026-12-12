@@ -3,6 +3,25 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# mac
+*.DS_Store
+
+# duckdb
+*.wal
+*.duckdb
+
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+
 # C extensions
 *.so
 
@@ -149,15 +168,7 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+
 
 # Conda environments
 conda-meta/
