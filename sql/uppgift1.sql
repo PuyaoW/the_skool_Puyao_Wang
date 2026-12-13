@@ -30,22 +30,22 @@ ORDER BY antal DESC;
 
 --d) Antal BEVILJADE ansökningar per utbildningsnamn inom Data/IT
 SELECT
-    "Utbildningsområde",
+    "Utbildningsnamn",
     COUNT(*) AS antal
 FROM df_tabell3
 WHERE "Beslut" = 'Beviljad' AND
-    "Utbildningsområde" = 'Data/IT'
-GROUP BY "Utbildningsområde"
+  "Utbildningsområde" = 'Data/IT'
+GROUP BY "Utbildningsnamn"
 ORDER BY antal DESC;
 
 --e) Antal AVSLAGNA ansökningar per utbildningsnamn inom Data/IT
 SELECT
-    "Utbildningsområde",
+    "Utbildningsnamn",
     COUNT(*) AS antal
 FROM df_tabell3
 WHERE "Beslut" = 'Avslag' AND
     "Utbildningsområde" = 'Data/IT'
-GROUP BY "Utbildningsområde"
+GROUP BY "Utbildningsnamn"
 ORDER BY antal DESC;
 
 
