@@ -1,17 +1,19 @@
 --I tabell 3, för utbildningar med utbildningsomgångar som är avsedda att bedrivas i flera kommuner samtidigt visas län som “Flera kommuner”. 
 --Använd data i tabell 4 för att ta med information om Beslut, Län och Kommun för alla ansökningar i tabell 3.
 
-SELECT
-    t3."Diarienummer",
-    t3."Utbildningsnamn",
-    COALESCE(t4."Beslut", t3."Beslut") AS "Beslut",
-    COALESCE(t4."Län", t3."Län") AS "Län",
-    COALESCE(t4."Kommun", t3."Kommun") AS "Kommun"
-FROM df_tabell3 AS t3
-LEFT JOIN df_tabell4 AS t4
-    ON t3."Diarienummer" = t4."Diarienummer"
-   AND t3."Län" = 'Flera kommuner'
-ORDER BY t3."Diarienummer", "Län", "Kommun";
+mix_tabell = duckdb.sql(r"""
+    SELECT
+        t3."Diarienummer",
+        t3."Utbildningsnamn",
+        COALESCE(t4."Beslut", t3."Beslut") AS "Beslut",
+        COALESCE(t4."Län", t3."Län") AS "Län",
+        COALESCE(t4."Kommun", t3."Kommun") AS "Kommun"
+    FROM df_tabell3 AS t3
+    LEFT JOIN df_tabell4 AS t4
+        ON t3."Diarienummer" = t4."Diarienummer"
+       AND t3."Län" = 'Flera kommuner'
+    ORDER BY t3."Diarienummer", "Län", "Kommun";
+""").df()
 
 
 --1. Får ansökningar samma beslut i alla kommuner om de involverar flera kommuner?

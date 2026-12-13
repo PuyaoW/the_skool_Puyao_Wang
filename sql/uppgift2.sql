@@ -9,13 +9,13 @@ WHERE "Utbildningsområde" = 'Data/IT'
   AND "SUN5 inriktning namn" IS NOT NULL
 GROUP BY "SUN5 inriktning namn"
 HAVING COUNT(*) > 5
-),
+), --- check this first, and save the result in statistik
 andelar AS (
     SELECT
         *,
         100.0 * antal_beviljade / antal_ansokningar AS beviljandegrad
     FROM statistik
-)
+) ---do this later, save the result to andelar
 SELECT DISTINCT
     FIRST_VALUE(inriktning) OVER rangordning AS inriktning,
     FIRST_VALUE(antal_ansokningar) OVER rangordning AS antal_ansokningar,
@@ -64,7 +64,7 @@ SELECT
         2
     ) AS beviljandegrad_pct
 FROM matchade AS m
-JOIN it USING ("Diarienummer");
+JOIN it USING ("Diarienummer");---use  Diarienummer from matchade，get information from 'it'
 
 
 
