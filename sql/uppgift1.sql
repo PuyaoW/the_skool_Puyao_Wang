@@ -66,6 +66,7 @@ SELECT
     COUNT(*) AS antal
 FROM df_tabell3
 WHERE "Beslut" = 'Beviljad'
+ AND TRIM("Län") <> 'Flera kommuner'
 GROUP BY "län"
 ORDER BY antal DESC
 LIMIT 5;
